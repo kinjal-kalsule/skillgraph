@@ -42,7 +42,7 @@ export function BulletTailorPanel({ analysis, resumeSourceText }: BulletTailorPa
         <div>
           <h2>
             <FileEdit size={18} style={{ verticalAlign: "middle", marginRight: 6 }} />
-            Resume Bullet Tailoring & ATS Check
+            Resume Bullet Tailoring & ATS Audit
           </h2>
           <p className="sg-muted">
             Audit action verbs, quantified metrics, and missing ATS keywords for {analysis.target_role_title}.
@@ -64,7 +64,7 @@ export function BulletTailorPanel({ analysis, resumeSourceText }: BulletTailorPa
         <label htmlFor="tailor-input">Resume / Project Bullets to Audit</label>
         <textarea
           id="tailor-input"
-          rows={3}
+          rows={4}
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
         />
@@ -72,22 +72,41 @@ export function BulletTailorPanel({ analysis, resumeSourceText }: BulletTailorPa
 
       {result && (
         <div className="sg-tailor-results">
-          <div className="sg-chips" style={{ marginBottom: 14 }}>
+          <div className="sg-ats-summary">
             <span className={`sg-chip ${result.has_quantified_metrics ? "sg-chip-matched" : "sg-chip-missing"}`}>
-              {result.has_quantified_metrics ? "Quantified Metrics Detected" : "Missing Quantified Metrics (e.g. X%, ms)"}
+              {result.has_quantified_metrics ? "✓ Quantified Metrics Detected" : "⚠ Add Quantified Metrics (%, ms, users)"}
             </span>
             <span className="sg-chip sg-chip-neutral">
               Action Verbs: {result.detected_action_verbs.length > 0 ? result.detected_action_verbs.join(", ") : "None detected"}
             </span>
           </div>
 
-          <div className="sg-roadmap-list">
+          <div className="sg-ats-grid">
+            <div>
+              <h3 className="sg-ats-heading">ATS Keywords Present ({result.ats_keywords_present.length})</h3>
+              <div className="sg-chips">
+                {result.ats_keywords_present.map((kw) => (
+                  <span key={kw} className="sg-chip sg-chip-matched">{kw}</span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 className="sg-ats-heading">Missing ATS Keywords ({result.ats_keywords_missing.length})</h3>
+              <div className="sg-chips">
+                {result.ats_keywords_missing.map((kw) => (
+                  <span key={kw} className="sg-chip sg-chip-missing">{kw}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="sg-roadmap-list" style={{ marginTop: 16 }}>
             {result.suggestions.map((item, idx) => (
               <div key={`${item.focus_skill_id}-${idx}`} className="sg-roadmap-card">
                 <div className="sg-roadmap-head">
                   <div className="sg-roadmap-title">
                     <span className="sg-step-num">{item.focus_skill_name}</span>
-                    <span className="sg-pill">
+                    <span className={`sg-priority ${item.action_type === "strengthen_existing" ? "sg-priority-foundational" : "sg-priority-high"}`}>
                       {item.action_type === "strengthen_existing" ? "Strengthen Existing" : "Build & Add"}
                     </span>
                   </div>
@@ -101,7 +120,7 @@ export function BulletTailorPanel({ analysis, resumeSourceText }: BulletTailorPa
                   </button>
                 </div>
                 <p className="sg-muted" style={{ marginTop: 8 }}>{item.rationale}</p>
-                <p style={{ margin: "8px 0 0", fontWeight: 500 }}>• {item.suggested_bullet}</p>
+                <p className="sg-bullet-preview">• {item.suggested_bullet}</p>
               </div>
             ))}
           </div>

@@ -16,7 +16,7 @@ export function MockInterviewPanel({ analysis }: MockInterviewPanelProps) {
   const [questions, setQuestions] = useState<InterviewQuestion[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [answer, setAnswer] = useState("");
-  const [evaluation, setEvaluation] = useState<InterviewEvaluateResponse | null>(null);
+  const [evaluations, setEvaluations] = useState<Record<string, InterviewEvaluateResponse>>({});
   const [stats, setStats] = useState<InterviewStatsResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -33,7 +33,7 @@ export function MockInterviewPanel({ analysis }: MockInterviewPanelProps) {
   const handleGenerate = async () => {
     setLoading(true);
     setError(null);
-    setEvaluation(null);
+    setEvaluations({});
     setAnswer("");
     try {
       const items = await generateInterview({
@@ -52,6 +52,7 @@ export function MockInterviewPanel({ analysis }: MockInterviewPanelProps) {
   };
 
   const activeQuestion = questions[activeIndex];
+  const currentEval = activeQuestion ? evaluations[activeQuestion.id] ?? null : null;
 
   const handleSubmitAnswer = async () => {
     if (!activeQuestion || answer.trim().length < 10) return;
@@ -63,13 +64,18 @@ export function MockInterviewPanel({ analysis }: MockInterviewPanelProps) {
         target_role_id: analysis.target_role_id,
         user_answer: answer,
       });
-      setEvaluation(res);
+      setEvaluations((prev) => ({ ...prev, [activeQuestion.id]: res }));
       loadStats();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to evaluate answer.");
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const selectQuestion = (index: number) => {
+    setActiveIndex(index);
+    setAnswer("");
   };
 
   return (
@@ -85,7 +91,7 @@ export function MockInterviewPanel({ analysis }: MockInterviewPanelProps) {
           </p>
         </div>
 
-        <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+        <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           {stats && stats.total_attempts > 0 && (
             <span className="sg-pill sg-pill-info">
               <Trophy size={13} /> {stats.total_attempts} attempts · Avg {stats.average_score}%
@@ -93,12 +99,30 @@ export function MockInterviewPanel({ analysis }: MockInterviewPanelProps) {
           )}
           <button type="button" className="sg-btn sg-btn-primary" onClick={handleGenerate} disabled={loading}>
             {loading ? <Loader2 size={15} className="sg-spin" /> : <MessageSquare size={15} />}
-            {questions.length > 0 ? "Refresh Question Set" : "Start Mock Interview"}
+            {questions.length > 0 ? "New Question Set" : "Start Mock Interview"}
           </button>
         </div>
       </div>
 
       {error && <p className="sg-text-red">{error}</p>}
+
+      {questions.length > 0 && (
+        <div className="sg-question-pills">
+          {questions.map((q, idx) => {
+            const done = Boolean(evaluations[q.id]);
+            return (
+              <button
+                key={q.id}
+                type="button"
+                onClick={() => selectQuestion(idx)}
+                className={`sg-q-pill ${idx === activeIndex ? "sg-q-pill-active" : ""} ${done ? "sg-q-pill-done" : ""}`}
+              >
+                Q{idx + 1} · {q.skill_name}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {activeQuestion && (
         <div className="sg-interview-box">
@@ -132,11 +156,7 @@ export function MockInterviewPanel({ analysis }: MockInterviewPanelProps) {
                 type="button"
                 className="sg-btn sg-btn-secondary"
                 disabled={activeIndex === 0}
-                onClick={() => {
-                  setActiveIndex((i) => i - 1);
-                  setEvaluation(null);
-                  setAnswer("");
-                }}
+                onClick={() => selectQuestion(activeIndex - 1)}
               >
                 Previous
               </button>
@@ -144,11 +164,7 @@ export function MockInterviewPanel({ analysis }: MockInterviewPanelProps) {
                 type="button"
                 className="sg-btn sg-btn-secondary"
                 disabled={activeIndex >= questions.length - 1}
-                onClick={() => {
-                  setActiveIndex((i) => i + 1);
-                  setEvaluation(null);
-                  setAnswer("");
-                }}
+                onClick={() => selectQuestion(activeIndex + 1)}
               >
                 Next Question
               </button>
@@ -165,36 +181,36 @@ export function MockInterviewPanel({ analysis }: MockInterviewPanelProps) {
             </button>
           </div>
 
-          {evaluation && (
+          {currentEval && (
             <div className="sg-eval-card">
               <div className="sg-sim-result" style={{ marginTop: 0 }}>
                 <div>
                   <span className="sg-muted">Overall Score</span>
-                  <strong className="sg-text-green">{evaluation.score}%</strong>
+                  <strong className="sg-text-green">{currentEval.score}%</strong>
                 </div>
                 <div>
                   <span className="sg-muted">Concept Coverage</span>
-                  <strong>{evaluation.concept_coverage_pct}%</strong>
+                  <strong>{currentEval.concept_coverage_pct}%</strong>
                 </div>
                 <div>
                   <span className="sg-muted">Semantic Alignment</span>
-                  <strong>{evaluation.semantic_alignment_pct}%</strong>
+                  <strong>{currentEval.semantic_alignment_pct}%</strong>
                 </div>
                 <div>
                   <span className="sg-muted">Covered Concepts</span>
-                  <strong>{evaluation.covered_concepts.length}</strong>
+                  <strong>{currentEval.covered_concepts.length}</strong>
                 </div>
               </div>
 
               <p style={{ margin: "12px 0 6px" }}>
                 <CheckCircle2 size={15} className="sg-text-green" style={{ verticalAlign: "middle", marginRight: 6 }} />
-                <strong>Feedback:</strong> {evaluation.feedback}
+                <strong>Feedback:</strong> {currentEval.feedback}
               </p>
               <p className="sg-muted">
-                <strong>Model Reference:</strong> {evaluation.sample_answer}
+                <strong>Model Reference:</strong> {currentEval.sample_answer}
               </p>
               <p className="sg-muted" style={{ marginTop: 6 }}>
-                <strong>Interviewer Follow-Up:</strong> {evaluation.follow_up}
+                <strong>Interviewer Follow-Up:</strong> {currentEval.follow_up}
               </p>
             </div>
           )}
