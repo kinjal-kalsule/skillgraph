@@ -111,3 +111,59 @@ export interface AnalysisHistoryItem {
   missing_count: number;
   created_at: string;
 }
+
+export interface InterviewQuestion {
+  id: string;
+  skill_id: string;
+  skill_name: string;
+  difficulty: string;
+  question: string;
+  follow_up: string;
+  is_gap_skill: boolean;
+}
+
+export interface InterviewEvaluateResponse {
+  attempt_id: string;
+  question_id: string;
+  skill_id: string;
+  score: number;
+  concept_coverage_pct: number;
+  semantic_alignment_pct: number;
+  covered_concepts: string[];
+  missed_concepts: string[];
+  feedback: string;
+  sample_answer: string;
+  follow_up: string;
+  created_at: string;
+}
+
+export interface SkillPerformanceStat {
+  skill_id: string;
+  attempts: number;
+  average_score: number;
+}
+
+export interface InterviewStatsResponse {
+  total_attempts: number;
+  average_score: number;
+  by_skill: SkillPerformanceStat[];
+}
+
+export interface BulletSuggestion {
+  focus_skill_id: string;
+  focus_skill_name: string;
+  category: string;
+  action_type: string;
+  rationale: string;
+  suggested_bullet: string;
+}
+
+export interface BulletTailorResponse {
+  target_role_id: string;
+  target_role_title: string;
+  detected_action_verbs: string[];
+  has_quantified_metrics: boolean;
+  ats_keywords_present: string[];
+  ats_keywords_missing: string[];
+  suggestions: BulletSuggestion[];
+}

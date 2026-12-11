@@ -1,6 +1,6 @@
 """REST API endpoints for SkillGraph."""
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Response, UploadFile, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -12,12 +12,28 @@ from app.schemas.analysis import (
     SimulateRequest,
     SimulateResponse,
 )
+from app.schemas.phase2 import (
+    BulletTailorRequest,
+    BulletTailorResponse,
+    InterviewEvaluateRequest,
+    InterviewEvaluateResponse,
+    InterviewGenerateRequest,
+    InterviewQuestion,
+    InterviewStatsResponse,
+)
 from app.services.analyzer import (
     list_analysis_history,
     run_analysis,
     simulate_skill_addition,
 )
+from app.services.interview import (
+    evaluate_interview_answer,
+    generate_mock_interview,
+    get_interview_stats,
+)
 from app.services.parser import UnsupportedResumeFormatError, extract_text_from_bytes
+from app.services.report import render_analysis_pdf
+from app.services.tailor import tailor_resume_bullets
 from app.services.taxonomy import get_roles_catalog, get_skill_taxonomy
 
 
@@ -124,3 +140,41 @@ def get_history(limit: int = 15, db: Session = Depends(get_db)) -> list[Analysis
     """Retrieve recent saved resume analysis summaries."""
     safe_limit = max(1, min(limit, 50))
     return list_analysis_history(db=db, limit=safe_limit)
+
+
+@router.post("/interview/generate", response_model=list[InterviewQuestion])
+def create_mock_interview(payload: InterviewGenerateRequest) -> list[InterviewQuestion]:
+    """Generate targeted technical interview questions prioritizing skill gaps."""
+    return generate_mock_interview(payload)
+
+
+@router.post("/interview/evaluate", response_model=InterviewEvaluateResponse)
+def score_mock_interview(
+    payload: InterviewEvaluateRequest,
+    db: Session = Depends(get_db),
+) -> InterviewEvaluateResponse:
+    """Evaluate a mock interview response against rubric concepts and semantic alignment."""
+    return evaluate_interview_answer(db=db, payload=payload)
+
+
+@router.get("/interview/stats", response_model=InterviewStatsResponse)
+def read_interview_stats(db: Session = Depends(get_db)) -> InterviewStatsResponse:
+    """Return aggregated mock interview practice metrics."""
+    return get_interview_stats(db=db)
+
+
+@router.post("/tailor", response_model=BulletTailorResponse)
+def tailor_bullets(payload: BulletTailorRequest) -> BulletTailorResponse:
+    """Generate ATS keyword gaps and tailored resume bullet suggestions."""
+    return tailor_resume_bullets(payload)
+
+
+@router.post("/report/pdf")
+def export_pdf_report(analysis: AnalysisResponse) -> Response:
+    """Render and download a formatted PDF readiness and roadmap report."""
+    pdf_bytes = render_analysis_pdf(analysis)
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="skillgraph-readiness-report.pdf"'},
+    )

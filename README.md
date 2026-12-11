@@ -8,6 +8,8 @@ SkillGraph analyzes student resumes (PDF, DOCX, or plain text) against industry 
 - **Hybrid Semantic & Weighted Matching (`Sentence Transformers` + `Scikit-learn`)**: Combines weighted role skill coverage (`55%`), SBERT embedding cosine similarity (`30%`), and TF-IDF n-gram overlap (`15%`), with automatic TF-IDF fallback in offline/CI environments.
 - **DAG Prerequisite Roadmap Engine (`NetworkX`)**: Models skill dependencies as a validated Directed Acyclic Graph and uses priority-aware topological sorting (`lexicographical_topological_sort`) so foundational prerequisites precede advanced target skills.
 - **Interactive Skill Graph & What-If Simulator (`React` + `React Flow`)**: Visualizes mastered vs. gap vs. prerequisite skills and lets students toggle skills to project readiness score gains.
+- **Targeted Technical Mock Interview & Performance Tracking**: Generates skill-gap-focused interview questions, scores written responses via key-concept coverage + semantic alignment, and tracks attempt history in PostgreSQL/SQLite.
+- **Resume Bullet Tailoring & PDF Report Export**: Audits action verbs, quantified metrics, and ATS keywords to generate tailored bullet templates, plus one-click downloadable PDF readiness & roadmap reports (`PyMuPDF`).
 - **Production-Ready Packaging (`FastAPI` + `PostgreSQL` + `Docker Compose` + `GitHub Actions`)**: Includes persisted analysis history, automated `pytest` tests, and an extractor precision/recall/F1 benchmark script.
 
 ## Project Structure

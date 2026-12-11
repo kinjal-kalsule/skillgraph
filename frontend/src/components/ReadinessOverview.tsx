@@ -1,4 +1,6 @@
-import { Award, CheckCircle2, Cpu, TrendingUp, XCircle } from "lucide-react";
+import { useState } from "react";
+import { Award, CheckCircle2, Cpu, Download, Loader2, TrendingUp, XCircle } from "lucide-react";
+import { downloadPdfReport } from "../api/client";
 import type { AnalysisResponse } from "../types/skillgraph";
 
 interface ReadinessOverviewProps {
@@ -7,6 +9,16 @@ interface ReadinessOverviewProps {
 
 export function ReadinessOverview({ analysis }: ReadinessOverviewProps) {
   const { scores, extracted_skills, matched_skill_ids, missing_skill_ids, role_recommendations } = analysis;
+  const [downloading, setDownloading] = useState(false);
+
+  const handleDownloadPdf = async () => {
+    setDownloading(true);
+    try {
+      await downloadPdfReport(analysis);
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   return (
     <section className="sg-grid-2">
@@ -16,9 +28,20 @@ export function ReadinessOverview({ analysis }: ReadinessOverviewProps) {
             <h2>Placement Readiness Score</h2>
             <p className="sg-muted">Target: {analysis.target_role_title}</p>
           </div>
-          <span className="sg-pill sg-pill-info">
-            <Cpu size={13} /> {scores.embedding_backend}
-          </span>
+          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <span className="sg-pill sg-pill-info">
+              <Cpu size={13} /> {scores.embedding_backend}
+            </span>
+            <button
+              type="button"
+              className="sg-btn sg-btn-secondary"
+              onClick={handleDownloadPdf}
+              disabled={downloading}
+            >
+              {downloading ? <Loader2 size={14} className="sg-spin" /> : <Download size={14} />}
+              PDF Report
+            </button>
+          </div>
         </div>
 
         <div className="sg-score-hero">
