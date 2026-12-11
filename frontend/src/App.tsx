@@ -8,6 +8,8 @@ import {
   simulateSkills,
 } from "./api/client";
 import { Header } from "./components/Header";
+import { BulletTailorPanel } from "./components/BulletTailorPanel";
+import { MockInterviewPanel } from "./components/MockInterviewPanel";
 import { ReadinessOverview } from "./components/ReadinessOverview";
 import { RoadmapPanel } from "./components/RoadmapPanel";
 import { SkillGraphView } from "./components/SkillGraphView";
@@ -23,6 +25,7 @@ export function App() {
   const [roles, setRoles] = useState<RoleSummary[]>([]);
   const [selectedRoleId, setSelectedRoleId] = useState("backend_engineer");
   const [analysis, setAnalysis] = useState<AnalysisResponse | null>(null);
+  const [lastResumeText, setLastResumeText] = useState("");
   const [history, setHistory] = useState<AnalysisHistoryItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -57,6 +60,7 @@ export function App() {
   }) => {
     setLoading(true);
     setError(null);
+    setLastResumeText(payload.resume_text);
     try {
       const res = await analyzeText(payload);
       setAnalysis(res);
@@ -71,6 +75,7 @@ export function App() {
   const handleAnalyzeFile = async (formData: FormData) => {
     setLoading(true);
     setError(null);
+    setLastResumeText("");
     try {
       const res = await analyzeUpload(formData);
       setAnalysis(res);
@@ -126,6 +131,15 @@ export function App() {
             <RoadmapPanel
               roadmap={analysis.roadmap}
               totalHours={analysis.total_learning_hours}
+            />
+            <BulletTailorPanel
+              key={`tailor-${analysis.analysis_id}`}
+              analysis={analysis}
+              resumeSourceText={lastResumeText}
+            />
+            <MockInterviewPanel
+              key={`interview-${analysis.analysis_id}`}
+              analysis={analysis}
             />
           </>
         )}

@@ -30,3 +30,22 @@ class AnalysisRecord(Base):
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
     )
+
+
+class InterviewAttempt(Base):
+    """Stores a student's mock interview practice attempt and rubric score."""
+
+    __tablename__ = "interview_attempts"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    question_id: Mapped[str] = mapped_column(String(80), index=True)
+    skill_id: Mapped[str] = mapped_column(String(80), index=True)
+    target_role_id: Mapped[str] = mapped_column(String(80), index=True)
+    user_answer: Mapped[str] = mapped_column(Text)
+    score: Mapped[float] = mapped_column(Float)
+    covered_concepts: Mapped[list[str]] = mapped_column(JSON, default=list)
+    missed_concepts: Mapped[list[str]] = mapped_column(JSON, default=list)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+    )

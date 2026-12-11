@@ -1,0 +1,137 @@
+[
+  {
+    "id": "py_gil_async",
+    "skill_id": "python",
+    "difficulty": "intermediate",
+    "question": "When should you use asyncio vs multiprocessing in Python, and how does the GIL affect CPU-bound vs I/O-bound workloads?",
+    "key_concepts": ["gil", "i/o-bound", "cpu-bound", "asyncio", "event loop", "multiprocessing", "processes"],
+    "sample_answer": "Python's Global Interpreter Lock (GIL) allows only one thread to execute Python bytecode at a time per process. For I/O-bound tasks like HTTP calls or database queries, asyncio uses a single-threaded event loop to switch tasks while waiting on I/O. For CPU-bound tasks like matrix math or NLP preprocessing, multiprocessing spawns separate processes with independent GILs to achieve true parallelism.",
+    "follow_up": "How do libraries like NumPy or PyTorch bypass the GIL during heavy tensor operations?"
+  },
+  {
+    "id": "fastapi_depends_async",
+    "skill_id": "fastapi",
+    "difficulty": "intermediate",
+    "question": "How does FastAPI handle dependency injection and request validation, and what happens if you run a blocking call inside an async def route?",
+    "key_concepts": ["depends", "pydantic", "event loop", "blocking", "def", "threadpool", "validation"],
+    "sample_answer": "FastAPI uses Pydantic models for automatic request parsing, type coercion, and OpenAPI schema generation, and Depends() for composable dependency injection such as database sessions or auth checks. Running a synchronous blocking call inside an async def endpoint stalls the entire asyncio event loop; blocking sync I/O should either use an async driver or be placed in a regular def route so FastAPI runs it in a worker threadpool.",
+    "follow_up": "How would you structure lifespan startup/shutdown hooks for loading an ML model once?"
+  },
+  {
+    "id": "pg_indexing_acid",
+    "skill_id": "postgresql",
+    "difficulty": "intermediate",
+    "question": "How do B-Tree indexes speed up PostgreSQL queries, and when can over-indexing hurt write performance?",
+    "key_concepts": ["b-tree", "sequential scan", "index scan", "write amplification", "insert", "update", "explain analyze"],
+    "sample_answer": "A B-Tree index keeps sorted key pointers so PostgreSQL can locate rows in O(log n) time instead of scanning the full table sequentially. However, every INSERT, UPDATE, or DELETE must update all affected indexes, adding write amplification and storage overhead. Use EXPLAIN ANALYZE to verify index usage and avoid redundant indexes on low-cardinality or write-heavy columns.",
+    "follow_up": "When would you choose a GIN or HNSW/IVFFlat pgvector index over a B-Tree index?"
+  },
+  {
+    "id": "sql_joins_window",
+    "skill_id": "sql",
+    "difficulty": "beginner",
+    "question": "What is the difference between WHERE and HAVING in SQL, and when would you use a window function instead of GROUP BY?",
+    "key_concepts": ["where", "having", "group by", "aggregate", "window function", "over", "row_number"],
+    "sample_answer": "WHERE filters individual rows before grouping occurs, whereas HAVING filters aggregated groups produced by GROUP BY. Window functions such as ROW_NUMBER() or RANK() with OVER(PARTITION BY ...) compute rankings or running totals without collapsing rows into a single output row per group.",
+    "follow_up": "How would you find the top 2 highest-scoring students per department in a single SQL query?"
+  },
+  {
+    "id": "docker_multistage",
+    "skill_id": "docker",
+    "difficulty": "intermediate",
+    "question": "Why do multi-stage Dockerfiles produce smaller and safer production images, and how does layer caching work?",
+    "key_concepts": ["multi-stage", "layer caching", "image size", "build dependencies", "copy", "requirements"],
+    "sample_answer": "Multi-stage builds use a builder stage with compilers and dev tools to compile artifacts or install wheels, then copy only the runtime artifacts into a slim final image, reducing image size and attack surface. Docker caches each instruction layer sequentially, so copying dependency manifests like requirements.txt or package.json before application source code prevents rebuilding dependencies on every code edit.",
+    "follow_up": "How do Docker Compose healthchecks prevent race conditions between an API service and PostgreSQL?"
+  },
+  {
+    "id": "redis_caching_eviction",
+    "skill_id": "redis",
+    "difficulty": "intermediate",
+    "question": "Explain the cache-aside pattern with Redis and how you prevent cache stampedes or stale data.",
+    "key_concepts": ["cache-aside", "ttl", "invalidation", "miss", "stampede", "eviction", "lru"],
+    "sample_answer": "In cache-aside, the application checks Redis first; on a cache miss, it queries the database, writes the result to Redis with a TTL, and returns it. To avoid stale reads, invalidate or update keys on writes and set bounded TTLs. To prevent cache stampedes when a hot key expires, use distributed locks, request coalescing, or probabilistic early refresh, alongside an eviction policy like allkeys-lru.",
+    "follow_up": "What happens if Redis goes down in a cache-aside architecture?"
+  },
+  {
+    "id": "dsa_dag_topo",
+    "skill_id": "dsa",
+    "difficulty": "intermediate",
+    "question": "How does Kahn's algorithm detect cycles during topological sorting of a Directed Acyclic Graph, and what is its time complexity?",
+    "key_concepts": ["in-degree", "queue", "cycle", "o(v + e)", "visited", "topological", "dag"],
+    "sample_answer": "Kahn's algorithm tracks the in-degree of every vertex and pushes all vertices with in-degree 0 into a queue. Popping a vertex appends it to the topological order and decrements its neighbors' in-degrees, pushing any neighbor that reaches 0. If the output contains fewer than V vertices when the queue empties, a cycle exists. The time complexity is O(V + E).",
+    "follow_up": "How can you break ties deterministically in topological sort using a min-heap?"
+  },
+  {
+    "id": "react_rendering_memo",
+    "skill_id": "react",
+    "difficulty": "intermediate",
+    "question": "What triggers a React component re-render, and when should you use useMemo or React.memo?",
+    "key_concepts": ["state", "props", "virtual dom", "re-render", "usememo", "referential equality", "key"],
+    "sample_answer": "A React component re-renders when its own state updates, its context value changes, or its parent re-renders. Using stable keys in lists preserves component identity during reconciliation. useMemo caches expensive derived values and stabilizes object/array references passed to React.memo child components, avoiding unnecessary work when props haven't changed.",
+    "follow_up": "Why can overusing useMemo everywhere actually hurt performance?"
+  },
+  {
+    "id": "ts_type_narrowing",
+    "skill_id": "typescript",
+    "difficulty": "beginner",
+    "question": "How do discriminated unions and type narrowing improve API error handling in TypeScript?",
+    "key_concepts": ["discriminated union", "narrowing", "literal", "switch", "never", "exhaustiveness"],
+    "sample_answer": "A discriminated union pairs a shared literal tag field (like status: 'success' | 'error') with variant-specific data. TypeScript narrows the exact payload type inside if/switch blocks and can enforce exhaustiveness checking with the never type at compile time.",
+    "follow_up": "What is the difference between unknown and any in TypeScript?"
+  },
+  {
+    "id": "nlp_spacy_embeddings",
+    "skill_id": "sentence_transformers",
+    "difficulty": "intermediate",
+    "question": "Why combine exact/TF-IDF keyword matching with Sentence Transformer embeddings instead of relying on embeddings alone?",
+    "key_concepts": ["semantic", "cosine similarity", "exact match", "synonyms", "precision", "hybrid", "tfidf"],
+    "sample_answer": "Dense embeddings from Sentence Transformers capture semantic similarity and synonyms (such as 'containerization' and 'Docker'), whereas exact/TF-IDF matching preserves strict precision for mandatory acronyms or versioned tools. A hybrid scoring pipeline blends both signals so semantically related phrasing isn't missed while exact required skills carry explicit weight.",
+    "follow_up": "How do you evaluate precision and recall on an extraction or retrieval pipeline?"
+  },
+  {
+    "id": "sklearn_leakage_eval",
+    "skill_id": "scikit_learn",
+    "difficulty": "intermediate",
+    "question": "What is data leakage in Scikit-learn pipelines, and how do Pipeline and cross_val_score prevent it?",
+    "key_concepts": ["data leakage", "train-test split", "pipeline", "fit_transform", "cross-validation", "f1"],
+    "sample_answer": "Data leakage occurs when information from the validation or test set influences preprocessing steps like scaling or TF-IDF vocabulary fitting, inflating evaluation scores. Wrapping preprocessing and estimators inside sklearn.pipeline.Pipeline ensures fit_transform runs strictly on training folds during cross_val_score and only transform runs on validation folds.",
+    "follow_up": "Why is accuracy misleading on imbalanced classification datasets compared to Precision, Recall, and F1?"
+  },
+  {
+    "id": "sys_design_rate_limit",
+    "skill_id": "system_design",
+    "difficulty": "advanced",
+    "question": "How would you design a distributed rate limiter for an API gateway, and why compare Token Bucket vs Sliding Window?",
+    "key_concepts": ["token bucket", "sliding window", "redis", "atomic", "lua", "burst", "429"],
+    "sample_answer": "A distributed rate limiter stores counters in a shared low-latency store like Redis and updates them atomically using Lua scripts to avoid race conditions across API replicas, returning HTTP 429 when limits are exceeded. Token Bucket allows controlled traffic bursts up to bucket capacity while refilling steadily, whereas Sliding Window Log/Counter enforces smoother strict limits across window boundaries.",
+    "follow_up": "How should the gateway behave if the Redis cluster experiences high latency?"
+  },
+  {
+    "id": "testing_mocking_ci",
+    "skill_id": "testing",
+    "difficulty": "beginner",
+    "question": "What is the difference between unit tests and integration tests, and how do pytest fixtures and monkeypatch help isolate external dependencies?",
+    "key_concepts": ["unit test", "integration test", "fixture", "monkeypatch", "isolation", "deterministic", "ci"],
+    "sample_answer": "Unit tests verify small functions or services in isolation, while integration tests verify end-to-end interactions across API routes, serialization, and databases. In pytest, fixtures set up isolated temporary databases and test clients, while monkeypatch overrides environment variables or external network calls so CI runs remain fast and deterministic.",
+    "follow_up": "What should your CI pipeline run on every pull request?"
+  },
+  {
+    "id": "cicd_github_actions",
+    "skill_id": "ci_cd",
+    "difficulty": "beginner",
+    "question": "How does a GitHub Actions CI workflow catch regressions before merging to main, and how do you speed up repeated runs?",
+    "key_concepts": ["workflow", "pull request", "cache", "automated tests", "build", "branch protection"],
+    "sample_answer": "A GitHub Actions workflow triggers on push and pull_request events to run linters, unit/integration tests, and production builds automatically, blocking merges via branch protection if checks fail. Dependency caching for pip or npm and matrix/parallel jobs significantly reduce CI run time.",
+    "follow_up": "How do you safely manage API keys or DB credentials inside GitHub Actions?"
+  },
+  {
+    "id": "rest_idempotency_codes",
+    "skill_id": "rest_api",
+    "difficulty": "beginner",
+    "question": "Which HTTP methods are idempotent, and when should a REST API return 400 vs 422 vs 409?",
+    "key_concepts": ["idempotent", "put", "delete", "post", "400", "422", "409"],
+    "sample_answer": "GET, PUT, and DELETE are idempotent because repeating the exact request leaves the server in the same state, whereas POST is generally non-idempotent. Return 400 for malformed syntax, 422 for syntactically valid JSON that fails semantic/schema validation, and 409 for state conflicts such as duplicate resource creation.",
+    "follow_up": "How can you make a POST payment or job-creation endpoint idempotent?"
+  }
+]
