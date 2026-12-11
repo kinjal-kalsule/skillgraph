@@ -1,0 +1,118 @@
+[
+  {
+    "id": "backend_engineer",
+    "title": "Backend Software Engineer",
+    "description": "Designs scalable APIs, relational data models, caching layers, automated tests, and containerized backend services.",
+    "required_skills": {
+      "python": 1.0,
+      "fastapi": 0.9,
+      "rest_api": 0.95,
+      "sql": 0.9,
+      "postgresql": 0.9,
+      "redis": 0.7,
+      "docker": 0.85,
+      "testing": 0.8,
+      "git": 0.8,
+      "dsa": 0.85,
+      "system_design": 0.75,
+      "ci_cd": 0.6
+    },
+    "sample_jd": "We are hiring a Backend Software Engineer Intern/New Grad to build high-throughput REST APIs using Python and FastAPI. Candidates must be strong in SQL and PostgreSQL schema optimization, Redis caching, automated testing with pytest, Git workflows, Data Structures & Algorithms, and Docker containerization. Familiarity with CI/CD pipelines and scalable system design is a strong plus."
+  },
+  {
+    "id": "fullstack_engineer",
+    "title": "Full-Stack Software Engineer",
+    "description": "Builds end-to-end web products spanning modern React/TypeScript UIs, backend APIs, databases, and deployment pipelines.",
+    "required_skills": {
+      "javascript": 0.95,
+      "typescript": 0.9,
+      "html_css": 0.85,
+      "react": 1.0,
+      "nextjs": 0.7,
+      "nodejs": 0.85,
+      "rest_api": 0.9,
+      "sql": 0.8,
+      "postgresql": 0.8,
+      "git": 0.85,
+      "docker": 0.7,
+      "testing": 0.7
+    },
+    "sample_jd": "Looking for a Full-Stack Software Engineer skilled in React.js, TypeScript, JavaScript (ES6+), HTML5/CSS3, and Node.js or Python REST APIs. You will design relational models in PostgreSQL, write automated unit/integration tests, collaborate via Git/GitHub, and ship containerized apps with Docker. Experience with Next.js is preferred."
+  },
+  {
+    "id": "ai_ml_engineer",
+    "title": "AI / Applied ML Engineer",
+    "description": "Develops NLP pipelines, semantic search/embedding systems, machine learning models, and production ML inference APIs.",
+    "required_skills": {
+      "python": 1.0,
+      "numpy_pandas": 0.9,
+      "scikit_learn": 0.95,
+      "pytorch": 0.85,
+      "nlp": 0.9,
+      "spacy": 0.75,
+      "sentence_transformers": 0.9,
+      "fastapi": 0.8,
+      "postgresql": 0.65,
+      "docker": 0.75,
+      "git": 0.8,
+      "testing": 0.65
+    },
+    "sample_jd": "Seeking an Applied AI/ML Engineer to build NLP extraction pipelines and semantic retrieval engines. Strong Python proficiency required alongside NumPy, Pandas, Scikit-learn, PyTorch, spaCy, and Sentence Transformers for vector embeddings. Must be able to serve models via FastAPI, persist metadata in PostgreSQL, and containerize services with Docker."
+  },
+  {
+    "id": "data_engineer",
+    "title": "Data & Analytics Engineer",
+    "description": "Architects reliable ETL pipelines, analytical SQL stores, and large-scale data processing workflows.",
+    "required_skills": {
+      "python": 1.0,
+      "sql": 1.0,
+      "postgresql": 0.9,
+      "numpy_pandas": 0.9,
+      "spark_etl": 0.95,
+      "linux": 0.75,
+      "docker": 0.75,
+      "aws": 0.75,
+      "git": 0.8,
+      "testing": 0.65
+    },
+    "sample_jd": "Join our data platform team to build batch and streaming ETL pipelines using Python, PySpark, Apache Airflow, and SQL. You will optimize PostgreSQL analytical queries, process tabular datasets with Pandas/NumPy, work comfortably in Linux environments, and deploy containerized jobs with Docker on AWS."
+  },
+  {
+    "id": "devops_cloud_engineer",
+    "title": "DevOps & Cloud Engineer",
+    "description": "Automates CI/CD delivery, container orchestration, cloud infrastructure, and observable Linux environments.",
+    "required_skills": {
+      "linux": 1.0,
+      "git": 0.95,
+      "docker": 1.0,
+      "ci_cd": 0.95,
+      "kubernetes": 0.9,
+      "aws": 0.9,
+      "python": 0.75,
+      "testing": 0.75,
+      "postgresql": 0.6,
+      "redis": 0.6,
+      "system_design": 0.75
+    },
+    "sample_jd": "Hiring a DevOps & Cloud Engineer with strong Linux fundamentals, Git workflows, Docker containerization, Kubernetes orchestration, and CI/CD automation via GitHub Actions. Experience managing AWS cloud infrastructure, scripting in Python, and maintaining PostgreSQL/Redis services is highly valued."
+  },
+  {
+    "id": "systems_swe",
+    "title": "Software Engineer (Core Systems & DSA)",
+    "description": "Focuses on algorithmic problem solving, object-oriented design, backend services, and scalable distributed architecture.",
+    "required_skills": {
+      "dsa": 1.0,
+      "oop": 0.95,
+      "cpp": 0.8,
+      "java": 0.8,
+      "python": 0.75,
+      "sql": 0.8,
+      "git": 0.85,
+      "linux": 0.75,
+      "rest_api": 0.75,
+      "system_design": 0.9,
+      "testing": 0.7
+    },
+    "sample_jd": "Software Engineer role focused on strong Data Structures & Algorithms, Object-Oriented Design, and scalable System Design. Proficiency in C++, Java, or Python alongside SQL, Linux, Git, REST APIs, and automated unit testing."
+  }
+]

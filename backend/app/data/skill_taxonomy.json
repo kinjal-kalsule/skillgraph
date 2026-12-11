@@ -1,0 +1,410 @@
+[
+  {
+    "id": "git",
+    "name": "Git & GitHub",
+    "category": "cs_fundamentals",
+    "aliases": ["git", "github", "gitlab", "version control"],
+    "prerequisites": [],
+    "estimated_hours": 8,
+    "difficulty": "beginner",
+    "resources": [
+      {"title": "Pro Git Book", "url": "https://git-scm.com/book/en/v2"}
+    ]
+  },
+  {
+    "id": "dsa",
+    "name": "Data Structures & Algorithms",
+    "category": "cs_fundamentals",
+    "aliases": ["dsa", "data structures", "algorithms", "problem solving", "leetcode", "competitive programming"],
+    "prerequisites": [],
+    "estimated_hours": 60,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "NeetCode Roadmap", "url": "https://neetcode.io/roadmap"}
+    ]
+  },
+  {
+    "id": "oop",
+    "name": "Object-Oriented Design",
+    "category": "cs_fundamentals",
+    "aliases": ["oop", "object oriented programming", "object-oriented design", "design patterns", "solid principles"],
+    "prerequisites": [],
+    "estimated_hours": 16,
+    "difficulty": "beginner",
+    "resources": [
+      {"title": "Refactoring Guru Design Patterns", "url": "https://refactoring.guru/design-patterns"}
+    ]
+  },
+  {
+    "id": "linux",
+    "name": "Linux & Shell Scripting",
+    "category": "cs_fundamentals",
+    "aliases": ["linux", "ubuntu", "bash", "shell scripting", "cli", "unix"],
+    "prerequisites": [],
+    "estimated_hours": 16,
+    "difficulty": "beginner",
+    "resources": [
+      {"title": "The Missing Semester of Your CS Education", "url": "https://missing.csail.mit.edu/"}
+    ]
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "category": "language",
+    "aliases": ["python", "python3", "py"],
+    "prerequisites": [],
+    "estimated_hours": 30,
+    "difficulty": "beginner",
+    "resources": [
+      {"title": "Official Python Tutorial", "url": "https://docs.python.org/3/tutorial/"}
+    ]
+  },
+  {
+    "id": "javascript",
+    "name": "JavaScript (ES6+)",
+    "category": "language",
+    "aliases": ["javascript", "js", "es6", "ecmascript", "vanilla js"],
+    "prerequisites": [],
+    "estimated_hours": 30,
+    "difficulty": "beginner",
+    "resources": [
+      {"title": "JavaScript.info", "url": "https://javascript.info/"}
+    ]
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "category": "language",
+    "aliases": ["typescript", "ts"],
+    "prerequisites": ["javascript"],
+    "estimated_hours": 18,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "TypeScript Handbook", "url": "https://www.typescriptlang.org/docs/handbook/intro.html"}
+    ]
+  },
+  {
+    "id": "java",
+    "name": "Java",
+    "category": "language",
+    "aliases": ["java", "java 17", "java 21", "jdk"],
+    "prerequisites": ["oop"],
+    "estimated_hours": 35,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "Dev.java Learn", "url": "https://dev.java/learn/"}
+    ]
+  },
+  {
+    "id": "cpp",
+    "name": "C++",
+    "category": "language",
+    "aliases": ["c++", "cpp", "modern c++", "stl"],
+    "prerequisites": ["dsa"],
+    "estimated_hours": 40,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "LearnCpp", "url": "https://www.learncpp.com/"}
+    ]
+  },
+  {
+    "id": "sql",
+    "name": "SQL",
+    "category": "database",
+    "aliases": ["sql", "structured query language", "rdbms", "joins"],
+    "prerequisites": [],
+    "estimated_hours": 20,
+    "difficulty": "beginner",
+    "resources": [
+      {"title": "SQLBolt Interactive Lessons", "url": "https://sqlbolt.com/"}
+    ]
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "category": "database",
+    "aliases": ["postgresql", "postgres", "psql", "pgvector"],
+    "prerequisites": ["sql"],
+    "estimated_hours": 20,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "PostgreSQL Documentation", "url": "https://www.postgresql.org/docs/"}
+    ]
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "category": "database",
+    "aliases": ["mongodb", "mongo", "nosql", "mongoose"],
+    "prerequisites": [],
+    "estimated_hours": 14,
+    "difficulty": "beginner",
+    "resources": [
+      {"title": "MongoDB University", "url": "https://learn.mongodb.com/"}
+    ]
+  },
+  {
+    "id": "redis",
+    "name": "Redis",
+    "category": "database",
+    "aliases": ["redis", "in-memory cache", "caching", "pub/sub"],
+    "prerequisites": ["linux"],
+    "estimated_hours": 12,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "Redis University", "url": "https://redis.io/learn/"}
+    ]
+  },
+  {
+    "id": "rest_api",
+    "name": "RESTful API Design",
+    "category": "backend",
+    "aliases": ["rest", "rest api", "restful api", "http", "openapi", "swagger"],
+    "prerequisites": ["git"],
+    "estimated_hours": 14,
+    "difficulty": "beginner",
+    "resources": [
+      {"title": "RESTful API Guidelines", "url": "https://restfulapi.net/"}
+    ]
+  },
+  {
+    "id": "fastapi",
+    "name": "FastAPI",
+    "category": "backend",
+    "aliases": ["fastapi", "pydantic", "uvicorn"],
+    "prerequisites": ["python", "rest_api"],
+    "estimated_hours": 18,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "FastAPI Official Tutorial", "url": "https://fastapi.tiangolo.com/tutorial/"}
+    ]
+  },
+  {
+    "id": "django",
+    "name": "Django",
+    "category": "backend",
+    "aliases": ["django", "django rest framework", "drf"],
+    "prerequisites": ["python", "rest_api", "sql"],
+    "estimated_hours": 24,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "Django Documentation", "url": "https://docs.djangoproject.com/"}
+    ]
+  },
+  {
+    "id": "nodejs",
+    "name": "Node.js & Express",
+    "category": "backend",
+    "aliases": ["node.js", "nodejs", "node", "express", "expressjs", "express.js"],
+    "prerequisites": ["javascript", "rest_api"],
+    "estimated_hours": 22,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "Node.js Learn", "url": "https://nodejs.org/en/learn"}
+    ]
+  },
+  {
+    "id": "spring_boot",
+    "name": "Spring Boot",
+    "category": "backend",
+    "aliases": ["spring boot", "springboot", "spring", "jpa", "hibernate"],
+    "prerequisites": ["java", "rest_api", "sql"],
+    "estimated_hours": 30,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "Spring Guides", "url": "https://spring.io/guides"}
+    ]
+  },
+  {
+    "id": "html_css",
+    "name": "HTML5 & CSS3",
+    "category": "frontend",
+    "aliases": ["html", "html5", "css", "css3", "tailwind", "tailwindcss", "responsive design"],
+    "prerequisites": [],
+    "estimated_hours": 16,
+    "difficulty": "beginner",
+    "resources": [
+      {"title": "MDN Web Docs", "url": "https://developer.mozilla.org/en-US/docs/Learn"}
+    ]
+  },
+  {
+    "id": "react",
+    "name": "React.js",
+    "category": "frontend",
+    "aliases": ["react", "react.js", "reactjs", "react hooks", "jsx"],
+    "prerequisites": ["javascript", "html_css"],
+    "estimated_hours": 28,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "React Official Docs", "url": "https://react.dev/learn"}
+    ]
+  },
+  {
+    "id": "nextjs",
+    "name": "Next.js",
+    "category": "frontend",
+    "aliases": ["next.js", "nextjs", "ssr", "app router"],
+    "prerequisites": ["react", "typescript"],
+    "estimated_hours": 20,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "Next.js Learn", "url": "https://nextjs.org/learn"}
+    ]
+  },
+  {
+    "id": "numpy_pandas",
+    "name": "NumPy & Pandas",
+    "category": "ai_ml",
+    "aliases": ["numpy", "pandas", "dataframes", "data wrangling"],
+    "prerequisites": ["python"],
+    "estimated_hours": 18,
+    "difficulty": "beginner",
+    "resources": [
+      {"title": "Pandas Getting Started", "url": "https://pandas.pydata.org/docs/getting_started/"}
+    ]
+  },
+  {
+    "id": "scikit_learn",
+    "name": "Scikit-learn",
+    "category": "ai_ml",
+    "aliases": ["scikit-learn", "sklearn", "scikit learn", "machine learning", "ml"],
+    "prerequisites": ["python", "numpy_pandas"],
+    "estimated_hours": 28,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "Scikit-learn User Guide", "url": "https://scikit-learn.org/stable/user_guide.html"}
+    ]
+  },
+  {
+    "id": "pytorch",
+    "name": "PyTorch",
+    "category": "ai_ml",
+    "aliases": ["pytorch", "torch", "deep learning", "neural networks"],
+    "prerequisites": ["python", "numpy_pandas"],
+    "estimated_hours": 35,
+    "difficulty": "advanced",
+    "resources": [
+      {"title": "PyTorch Tutorials", "url": "https://pytorch.org/tutorials/"}
+    ]
+  },
+  {
+    "id": "nlp",
+    "name": "Natural Language Processing",
+    "category": "ai_ml",
+    "aliases": ["nlp", "natural language processing", "text mining", "named entity recognition", "ner", "tokenization"],
+    "prerequisites": ["python", "scikit_learn"],
+    "estimated_hours": 25,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "Hugging Face NLP Course", "url": "https://huggingface.co/learn/nlp-course"}
+    ]
+  },
+  {
+    "id": "spacy",
+    "name": "spaCy",
+    "category": "ai_ml",
+    "aliases": ["spacy", "phrasematcher", "entityruler"],
+    "prerequisites": ["python", "nlp"],
+    "estimated_hours": 12,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "spaCy 101", "url": "https://spacy.io/usage/spacy-101"}
+    ]
+  },
+  {
+    "id": "sentence_transformers",
+    "name": "Sentence Transformers & Embeddings",
+    "category": "ai_ml",
+    "aliases": ["sentence transformers", "sentence-transformers", "embeddings", "semantic search", "vector search", "rag", "hugging face"],
+    "prerequisites": ["nlp", "pytorch"],
+    "estimated_hours": 16,
+    "difficulty": "advanced",
+    "resources": [
+      {"title": "SBERT Documentation", "url": "https://www.sbert.net/"}
+    ]
+  },
+  {
+    "id": "testing",
+    "name": "Automated Testing (Pytest / Jest)",
+    "category": "backend",
+    "aliases": ["pytest", "jest", "unit testing", "integration testing", "tdd", "automated testing"],
+    "prerequisites": ["git"],
+    "estimated_hours": 14,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "Pytest Documentation", "url": "https://docs.pytest.org/"}
+    ]
+  },
+  {
+    "id": "docker",
+    "name": "Docker & Containers",
+    "category": "devops",
+    "aliases": ["docker", "dockerfile", "docker compose", "docker-compose", "containers", "containerization"],
+    "prerequisites": ["linux", "git"],
+    "estimated_hours": 18,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "Docker Getting Started", "url": "https://docs.docker.com/get-started/"}
+    ]
+  },
+  {
+    "id": "ci_cd",
+    "name": "CI/CD Pipelines (GitHub Actions)",
+    "category": "devops",
+    "aliases": ["ci/cd", "cicd", "github actions", "jenkins", "continuous integration"],
+    "prerequisites": ["git", "testing", "docker"],
+    "estimated_hours": 14,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "GitHub Actions Docs", "url": "https://docs.github.com/en/actions"}
+    ]
+  },
+  {
+    "id": "kubernetes",
+    "name": "Kubernetes",
+    "category": "devops",
+    "aliases": ["kubernetes", "k8s", "helm", "pods", "container orchestration"],
+    "prerequisites": ["docker", "linux"],
+    "estimated_hours": 32,
+    "difficulty": "advanced",
+    "resources": [
+      {"title": "Kubernetes Basics", "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/"}
+    ]
+  },
+  {
+    "id": "aws",
+    "name": "Cloud Infrastructure (AWS)",
+    "category": "devops",
+    "aliases": ["aws", "amazon web services", "ec2", "s3", "rds", "lambda", "cloud"],
+    "prerequisites": ["linux", "docker"],
+    "estimated_hours": 30,
+    "difficulty": "intermediate",
+    "resources": [
+      {"title": "AWS Skill Builder", "url": "https://skillbuilder.aws/"}
+    ]
+  },
+  {
+    "id": "system_design",
+    "name": "System Design & Scalability",
+    "category": "cs_fundamentals",
+    "aliases": ["system design", "distributed systems", "load balancing", "microservices", "scalability"],
+    "prerequisites": ["rest_api", "postgresql", "redis"],
+    "estimated_hours": 30,
+    "difficulty": "advanced",
+    "resources": [
+      {"title": "System Design Primer", "url": "https://github.com/donnemartin/system-design-primer"}
+    ]
+  },
+  {
+    "id": "spark_etl",
+    "name": "Data Pipelines & ETL (Spark/Airflow)",
+    "category": "ai_ml",
+    "aliases": ["apache spark", "pyspark", "airflow", "etl", "data pipeline", "kafka"],
+    "prerequisites": ["python", "sql", "numpy_pandas"],
+    "estimated_hours": 28,
+    "difficulty": "advanced",
+    "resources": [
+      {"title": "Apache Spark Quick Start", "url": "https://spark.apache.org/docs/latest/quick-start.html"}
+    ]
+  }
+]

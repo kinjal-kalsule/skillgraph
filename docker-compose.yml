@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: skillgraph-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-skillgraph}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skillgraph}
+      POSTGRES_DB: ${POSTGRES_DB:-skillgraph}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-skillgraph} -d ${POSTGRES_DB:-skillgraph}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: skillgraph-backend
+    environment:
+      SKILLGRAPH_DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-skillgraph}:${POSTGRES_PASSWORD:-skillgraph}@db:5432/${POSTGRES_DB:-skillgraph}
+      SKILLGRAPH_EMBEDDING_BACKEND: ${SKILLGRAPH_EMBEDDING_BACKEND:-auto}
+      SKILLGRAPH_CORS_ORIGINS: http://localhost:3000,http://localhost:5173
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8000
+    container_name: skillgraph-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
